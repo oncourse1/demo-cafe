@@ -184,8 +184,19 @@ function ProductsTab() {
             <input value={np.desc} onChange={e => setNp({ ...np, desc: e.target.value })} placeholder="وصف قصير" />
           </label>
           <label className="span2">
-            رابط الصورة (اختياري)
-            <input dir="ltr" value={np.img} onChange={e => setNp({ ...np, img: e.target.value })} placeholder="https://..." />
+            الصورة
+            <input
+              type="file"
+              accept="image/*"
+              onChange={e => {
+                const file = e.target.files?.[0]
+                if (!file) return setNp({ ...np, img: '' })
+                const reader = new FileReader()
+                reader.onload = () => setNp({ ...np, img: reader.result as string })
+                reader.readAsDataURL(file)
+              }}
+            />
+            {np.img && <img src={np.img} alt="" style={{ maxWidth: '100%', height: 'auto', borderRadius: 4, marginTop: 8, display: 'block' }} />}
           </label>
         </div>
         <button className="btn-primary" onClick={add}>
