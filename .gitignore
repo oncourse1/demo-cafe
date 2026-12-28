@@ -1,0 +1,25 @@
+# Logs
+logs
+*.log
+*.log.*
+
+# Runtime stuff
+node_modules
+.DS_Store
+.env
+
+# Binary files
+*.pem
+*.key
+*.crt
+
+# Vite specific
+.dist
+.vite
+
+# TypeScript
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Directory
+node_modules/
